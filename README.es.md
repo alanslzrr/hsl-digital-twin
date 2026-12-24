@@ -45,14 +45,20 @@ La observación en vivo reunió cuatro parejas durante treinta minutos. Los ensa
 
 ## Resultados de la comparación
 
-La ventana del 29 de septiembre reúne **20 786 predicciones**. El MAE expresa el error absoluto medio en segundos; un valor menor indica una estimación más cercana a la llegada observada.
+La ventana del 29 de septiembre reúne **20 786 predicciones**. El MAE expresa el error absoluto medio en segundos; un valor menor indica una estimación más cercana a la llegada observada. La línea base divide la distancia a la parada entre la velocidad, con un mínimo de 1 m/s.
 
-| Casos evaluados | Línea base | Modelo |
-| --- | --- | --- |
-| Conjunto de la ventana | 29,39 s | 15,89 s |
-| En marcha, a menos de 30 s de llegar | 3,98 s | 11,62 s |
+| Casos evaluados | Casos | Línea base | Modelo |
+| --- | ---: | ---: | ---: |
+| Conjunto de la ventana | 20 786 (100 %) | 29,39 s | **15,89 s** |
+| Vehículos parados, a menos de 1 m/s | 2 165 (10,4 %) | 164,86 s | **24,17 s** |
+| Vehículos en marcha | 18 621 (89,6 %) | **13,64 s** | 14,93 s |
+| En marcha, a menos de 30 s de llegar | 9 777 (47,0 %) | **3,98 s** | 11,62 s |
+| En marcha, de 30 a 60 s | 5 391 (25,9 %) | 14,38 s | **11,58 s** |
+| En marcha, a más de 60 s | 3 453 (16,6 %) | 39,81 s | **29,54 s** |
 
-El modelo reduce el error global de esta ventana, pero la línea base funciona mejor en el grupo más numeroso, cerca de la llegada y con el vehículo en marcha. La [evaluación completa](docs/resultados.md) separa los seis grupos y explica las versiones utilizadas.
+La ventaja global del modelo procede de los vehículos parados, donde la línea base divide la distancia entre la velocidad mínima y da estimaciones muy altas si el tranvía aún está lejos de la parada. En marcha, cerca del 90 % de los casos, la línea base tiene menor error medio: el modelo pierde a menos de 30 segundos de la llegada y gana en horizontes mayores. Las filas de vehículos parados y en marcha son medias ponderadas por número de casos de los seis grupos de [`eta-vivo-2h.json`](results/eta-vivo-2h.json).
+
+El modelo evaluado, `piloto-1`, se entrenó con datos de unos 14 minutos de un solo día y 8 vehículos: 6 250 filas del 29 de septiembre, entre las 12:52 y las 13:06 UTC, con un corte temporal de 5 000 filas de entrenamiento y 1 250 de prueba ([`eta-resultado.json`](results/eta-resultado.json)). La ventana en vivo es del mismo día, por lo que el resultado no se extiende a otros días, líneas o condiciones meteorológicas. La [evaluación completa](docs/resultados.md) separa los seis grupos y explica las versiones utilizadas.
 
 ![Panel de comparación con las dos series de error y el desglose por grupos](docs/screenshots/grafana-eta-2h-corregida.jpg)
 

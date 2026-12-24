@@ -38,7 +38,7 @@ The live evaluation covers 29 September 2026, from 13:51 to 15:54 UTC. The basel
 
 - **Stopped vehicles** account for the whole overall gain. In these cases the baseline divides the distance by the minimum speed, which gives very high estimates when the vehicle is still far from the stop.
 - **Moving vehicles** are predicted better by the baseline on average. The model has the higher error in the last 30 seconds before arrival and the lower error at longer horizons. The horizon is known only after the arrival, so it cannot be used to choose a method at prediction time.
-- **Training data** for the evaluated model, `piloto-1`, spans about 14 minutes of one day and 8 vehicles: 6,250 rows from 29 September 2026, 12:52 to 13:06 UTC, split chronologically into 5,000 training and 1,250 test rows. On that test split the pattern was the same: 33.82 s for the baseline against 15.96 s for the model overall, and 13.89 s against 14.15 s for moving vehicles.
+- **Training data** for the evaluated model, `piloto-1`, spans about 14 minutes of one day and 8 vehicles: 6,250 rows from 29 September 2026, 12:52 to 13:06 UTC, split chronologically into 5,000 training and 1,250 test rows. On that test split the pattern was the same: 33.82 s for the baseline against 15.96 s for the model overall, and 13.89 s against 14.15 s for moving vehicles. These test figures are indicative, because some training labels may come from arrivals after the split (see [Limitations](#limitations)).
 
 The stopped and moving rows are case-weighted means of the six groups in [`eta-vivo-2h.json`](results/eta-vivo-2h.json). The training figures are in [`eta-resultado.json`](results/eta-resultado.json).
 
@@ -126,7 +126,7 @@ The first two commands run 61 isolated cases, 43 in JavaScript and 18 in Python.
 cp .env.example .env
 ```
 
-Set `INFLUX_TOKEN`, `INFLUX_PASSWORD` and `GRAFANA_PASSWORD` in `.env`, then start the services:
+Set `INFLUX_TOKEN`, `INFLUX_PASSWORD` and `GRAFANA_PASSWORD` in `.env`, then start the services. The badges at the top show the versions verified during development; the tags in `compose.yaml` may resolve to later ones.
 
 ```sh
 docker compose config --quiet
@@ -180,7 +180,7 @@ The build requires Pandoc, LaTeX with `latexmk`, `rsvg-convert` and Python 3, an
 
 - The arrival-time model was trained on about 14 minutes of one day and evaluated on the same day and line. The results do not extend to other days, lines or weather conditions.
 - The 20,786 predictions are consecutive estimates from the same trips, not independent cases.
-- The training set of `piloto-1` matched each position with the next arrival of the vehicle, without checking stop and trip. The live evaluation checks vehicle, trip and stop. A corrected training run did not replace the model because its data covered only 0.06 hours.
+- The training set of `piloto-1` matched each position with the next arrival of the vehicle, without checking stop and trip, and could include arrivals later than the chronological split. The live evaluation is not affected: it checks vehicle, trip and stop. A corrected training run did not replace the model because its data covered only 0.06 hours.
 - There was no snow in the recorded data. The winter plan was activated only in a controlled test with synthetic input, and the effect of snow on arrival time could not be learned.
 - The distance to the stop is measured in a straight line, not along the track.
 - The simulator uses evenly spaced stops and a single cruising speed. It does not model traffic signals, passenger demand by stop or the commercial timetable.

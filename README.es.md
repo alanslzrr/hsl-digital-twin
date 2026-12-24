@@ -21,7 +21,7 @@ Un sistema que recibe las posiciones de la línea 4 de Helsinki, comprueba sus d
 
 ![Flota real y simulada en Worldmap](docs/demo/flota-simulacion.gif)
 
-Grabación del laboratorio del 30 de septiembre de 2026. Los marcadores reales reciben HSL y los naranjas pertenecen al simulador. La grabación conserva unos treinta segundos del laboratorio y se repite automáticamente.
+Grabación del laboratorio del 30 de septiembre de 2026. Los marcadores reales reciben HSL y los amarillos pertenecen al simulador. La grabación conserva unos treinta segundos del laboratorio y se repite automáticamente.
 
 ## Del mensaje al panel
 
@@ -58,7 +58,7 @@ La ventana del 29 de septiembre reúne **20 786 predicciones**. El MAE expresa e
 
 La ventaja global del modelo procede de los vehículos parados, donde la línea base divide la distancia entre la velocidad mínima y da estimaciones muy altas si el tranvía aún está lejos de la parada. En marcha, cerca del 90 % de los casos, la línea base tiene menor error medio: el modelo pierde a menos de 30 segundos de la llegada y gana en horizontes mayores. Las filas de vehículos parados y en marcha son medias ponderadas por número de casos de los seis grupos de [`eta-vivo-2h.json`](results/eta-vivo-2h.json).
 
-El modelo evaluado, `piloto-1`, se entrenó con datos de unos 14 minutos de un solo día y 8 vehículos: 6 250 filas del 29 de septiembre, entre las 12:52 y las 13:06 UTC, con un corte temporal de 5 000 filas de entrenamiento y 1 250 de prueba ([`eta-resultado.json`](results/eta-resultado.json)). La ventana en vivo es del mismo día, por lo que el resultado no se extiende a otros días, líneas o condiciones meteorológicas. La [evaluación completa](docs/resultados.md) separa los seis grupos y explica las versiones utilizadas.
+El modelo evaluado, `piloto-1`, se entrenó con datos de unos 14 minutos de un solo día y 8 vehículos: 6 250 filas del 29 de septiembre, entre las 12:52 y las 13:06 UTC, con un corte temporal de 5 000 filas de entrenamiento y 1 250 de prueba ([`eta-resultado.json`](results/eta-resultado.json)). El primer emparejamiento podía admitir llegadas posteriores al corte, por lo que el error sobre esas filas de prueba es orientativo; la evaluación en vivo no se ve afectada. La ventana en vivo es del mismo día, por lo que el resultado no se extiende a otros días, líneas o condiciones meteorológicas. La [evaluación completa](docs/resultados.md) separa los seis grupos y explica las versiones utilizadas.
 
 ![Panel de comparación con las dos series de error y el desglose por grupos](docs/screenshots/grafana-eta-2h-corregida.jpg)
 

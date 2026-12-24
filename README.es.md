@@ -9,6 +9,8 @@
 [![InfluxDB 2.7.12](docs/badges/influxdb.svg)](https://docs.influxdata.com/influxdb/v2/)
 [![Mosquitto 2.1.2](docs/badges/eclipsemosquitto.svg)](https://mosquitto.org/)
 
+[English](README.md) · **Español**
+
 [Memoria en PDF](docs/memoria.pdf) · [Puesta en marcha](docs/puesta-en-marcha.md) · [Resultados](docs/resultados.md)
 
 </div>

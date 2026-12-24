@@ -87,3 +87,7 @@ bash docs/pdf/build.sh
 ```
 
 La compilación utiliza Pandoc, LaTeX, `latexmk`, `rsvg-convert` y Python 3. Toma las figuras de `docs/` y genera `docs/memoria.pdf`.
+
+## Licencia y datos
+
+El código se publica con licencia [MIT](LICENSE). Las paradas y la ruta proceden de HSL a través de Digitransit (© Digitransit 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) y la meteorología, de [Open-Meteo](https://open-meteo.com/). La licencia MIT no cubre esos datos ni el logotipo de la universidad incluido en la memoria.

@@ -11,7 +11,7 @@
 
 [English](README.md) · **Español**
 
-[Memoria en PDF](docs/memoria.pdf) · [Puesta en marcha](docs/puesta-en-marcha.md) · [Resultados](docs/resultados.md)
+[Presentación del proyecto](https://alansalazar.com/es/projects/hsl-digital-twin/1) · [Memoria en PDF](docs/memoria.pdf) · [Puesta en marcha](docs/puesta-en-marcha.md) · [Resultados](docs/resultados.md)
 
 </div>
 

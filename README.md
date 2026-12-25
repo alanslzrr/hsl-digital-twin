@@ -11,7 +11,7 @@
 
 **English** · [Español](README.es.md)
 
-[Technical report (PDF, Spanish)](docs/memoria.pdf) · [Setup guide (Spanish)](docs/puesta-en-marcha.md) · [Results (Spanish)](docs/resultados.md)
+[Project presentation](https://alansalazar.com/projects/hsl-digital-twin/1) · [Technical report (PDF, Spanish)](docs/memoria.pdf) · [Setup guide (Spanish)](docs/puesta-en-marcha.md) · [Results (Spanish)](docs/resultados.md)
 
 </div>
 

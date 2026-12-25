@@ -15,7 +15,11 @@
 
 </div>
 
-This project maintains a digital representation of Helsinki tram line 4 from the public vehicle positions of HSL, the regional transport authority of Helsinki. Node-RED receives the MQTT feed, validates and normalises each message, and distributes it to a local Mosquitto broker, a live map and an InfluxDB history that Grafana queries. Three components use this data: a rule that combines weather and delays to decide on a winter plan, a LightGBM regressor that predicts the arrival time at the next stop, and a kinematic fleet simulator in which holding orders are tested without acting on real vehicles. In a live window of 20,786 predictions, the regressor obtained a lower overall mean absolute error than a distance-over-speed baseline (15.89 s against 29.39 s). The gain comes from stopped vehicles; for moving vehicles, 89.6% of the cases, the baseline is more accurate (13.64 s against 14.93 s).
+**See what a tram line is doing, predict its arrivals and try decisions before applying them.**
+
+HSL Fleet comes from the need to understand the operation of a tram line in one place and to know what a decision would change without testing it on real vehicles. Its main value is to connect the three views that this requires: the live position of the trams, the predicted arrival and a simulator for trying orders.
+
+The project maintains a digital representation of Helsinki tram line 4 from the public vehicle positions of HSL, the regional transport authority of Helsinki. Node-RED receives the MQTT feed, validates and normalises each message, and distributes it to a local Mosquitto broker, a live map and an InfluxDB history that Grafana queries. Three components use this data: a rule that combines weather and delays to decide on a winter plan, a LightGBM regressor that predicts the arrival time at the next stop, and a kinematic fleet simulator in which holding orders are tested without acting on real vehicles. In a live window of 20,786 predictions, the regressor obtained a lower overall mean absolute error than a distance-over-speed baseline (15.89 s against 29.39 s). The gain comes from stopped vehicles; for moving vehicles, 89.6% of the cases, the baseline is more accurate (13.64 s against 14.93 s).
 
 ![Map of Helsinki with the real trams of line 4 and the simulated vehicles moving along the same route](docs/demo/flota-simulacion.gif)
 

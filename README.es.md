@@ -15,7 +15,11 @@
 
 </div>
 
-Un sistema que recibe las posiciones de la línea 4 de Helsinki, comprueba sus datos y sigue cada tranvía sobre el mapa. El histórico permite consultar retrasos en Grafana, combinar meteorología y puntualidad para el plan de invierno y comparar una predicción de llegada con una estimación basada en distancia y velocidad.
+**Ver qué hace una línea de tranvía, anticipar sus llegadas y probar decisiones antes de aplicarlas.**
+
+Flota HSL surge de la necesidad de entender en un solo lugar el funcionamiento de una línea de tranvía y de saber qué cambiaría una decisión sin probarla en vehículos reales. Su principal propuesta de valor es conectar las tres vistas que eso requiere: la posición en directo, la llegada prevista y un simulador para ensayar órdenes.
+
+El sistema recibe las posiciones de la línea 4 de Helsinki, comprueba sus datos y sigue cada tranvía sobre el mapa. El histórico permite consultar retrasos en Grafana, combinar meteorología y puntualidad para el plan de invierno y comparar una predicción de llegada con una estimación basada en distancia y velocidad.
 
 ## El mapa en funcionamiento
 
